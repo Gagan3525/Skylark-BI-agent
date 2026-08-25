@@ -44,15 +44,16 @@ async def global_exception_handler(request, exc: Exception):
 
 @app.get("/health", response_model=HealthResponse)
 async def health_check():
-    deals, work_orders, _ = await data_service.get_data()
+    deals_count = len(data_service._deals_cache) if data_service._deals_cache is not None else 0
+    work_orders_count = len(data_service._work_orders_cache) if data_service._work_orders_cache is not None else 0
     return HealthResponse(
         status="healthy",
         monday_connected=bool(settings.MONDAY_API_TOKEN),
         gemini_configured=bool(settings.GEMINI_API_KEY),
         openai_configured=bool(settings.OPENAI_API_KEY),
         llm_configured=bool(settings.GEMINI_API_KEY or settings.OPENAI_API_KEY),
-        deals_count=len(deals),
-        work_orders_count=len(work_orders)
+        deals_count=deals_count,
+        work_orders_count=work_orders_count
     )
 
 @app.post("/api/chat", response_model=ChatResponse)

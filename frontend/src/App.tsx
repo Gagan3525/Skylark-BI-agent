@@ -20,7 +20,8 @@ export function App() {
       setSummaryMetrics(metrics);
     } catch (err: any) {
       console.error('Failed to load initial data:', err);
-      setErrorMsg('I couldn\'t refresh the latest business data. Please ensure the server is running.');
+      const details = err.message ? `: ${err.message}` : '. Please ensure the server is running.';
+      setErrorMsg(`I couldn't refresh the latest business data${details}`);
     } finally {
       setIsLoading(false);
     }
