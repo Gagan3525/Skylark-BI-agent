@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: skylark-bi-agent
+    env: python
+    buildCommand: "cd frontend && npm install && npm run build && cd ../backend && pip install -r requirements.txt"
+    startCommand: "cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: MONDAY_API_TOKEN
+        sync: false
+      - key: DEALS_BOARD_ID
+        value: "5030845532"
+      - key: WORK_ORDERS_BOARD_ID
+        value: "5030844389"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: "gpt-4o-mini"
