@@ -21,9 +21,13 @@ app = FastAPI(
 )
 
 # CORS middleware configuration
+cors_origins = [o for o in settings.CORS_ORIGINS if o != "*"]
+if "https://skylark-bi-agent-51xt.onrender.com" not in cors_origins:
+    cors_origins.append("https://skylark-bi-agent-51xt.onrender.com")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS or ["*"],
+    allow_origins=cors_origins,
     allow_origin_regex=r"https://.*\.onrender\.com|https://.*\.up\.railway\.app",
     allow_credentials=True,
     allow_methods=["*"],

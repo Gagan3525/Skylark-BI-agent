@@ -18,7 +18,7 @@ class Settings:
     USE_OFFLINE_DATA: bool = os.getenv("USE_OFFLINE_DATA", "false").lower() == "true"
     CORS_ORIGINS: list[str] = [
         origin.strip() 
-        for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000").split(",")
+        for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,https://skylark-bi-agent-51xt.onrender.com").split(",")
         if origin.strip()
     ]
 
